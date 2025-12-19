@@ -1,0 +1,76 @@
+<!-- my-app/templates/public/logs/logicos.html -->
+{% extends 'public/base_cpanel.html' %}
+
+{% block body %}
+<div class="card">
+  <div class="card-header" style="background: linear-gradient(135deg, #1A3B6E 0%, #2B76B9 100%); color: white;">
+    <div class="d-flex justify-content-between align-items-center">
+      <h3 class="mb-0">
+        <i class="bx bx-history"></i> Logs Lógicos de Accesos
+      </h3>
+      <div>
+        <a href="{{ url_for('exportar_logs_excel_route') }}" class="btn btn-success btn-sm">
+          <i class="bi bi-file-excel"></i> Exportar a Excel
+        </a>
+      </div>
+    </div>
+    <small class="opacity-75">Zona horaria: Ecuador (GMT-5)</small>
+  </div>
+  
+  <div class="card-body">
+    {% if logs %}
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+          <tr>
+            <th>ID</th>
+            <th>Fecha y Hora</th>
+            <th>Usuario</th>
+            <th>Cédula</th>
+            <th>Correo</th>
+            <th>Evento</th>
+            <th>Detalle</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for log in logs %}
+          <tr>
+            <td>{{ log.id_log }}</td>
+            <td>{{ log.fecha_formateada if log.fecha_formateada else log.fecha }}</td>
+            <td>
+              {% if log.nombres %}
+                {{ log.nombres }} {{ log.apellidos }}
+              {% else %}
+                <span class="text-danger">Usuario no identificado</span>
+              {% endif %}
+            </td>
+            <td>{{ log.cedula or 'N/A' }}</td>
+            <td>{{ log.correo or 'N/A' }}</td>
+            <td>
+              {% if log.evento == 'LOGIN_EXITOSO' %}
+                <span class="badge bg-success">{{ log.evento }}</span>
+              {% elif log.evento == 'LOGIN_FALLIDO' %}
+                <span class="badge bg-danger">{{ log.evento }}</span>
+              {% elif log.evento == 'LOGOUT' %}
+                <span class="badge bg-warning text-dark">{{ log.evento }}</span>
+              {% else %}
+                <span class="badge bg-info">{{ log.evento }}</span>
+              {% endif %}
+            </td>
+            <td>{{ log.detalle or 'Sin detalle' }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="alert alert-info">
+      <i class="bi bi-info-circle"></i> No hay registros de logs disponibles.
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+<!-- ============================
+FIN DEL ARCHIVO
+============================ -->

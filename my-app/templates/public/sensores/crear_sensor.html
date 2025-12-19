@@ -1,0 +1,39 @@
+
+<!-- crear_sensor.html -->
+{% extends 'public/base_cpanel.html' %}
+
+{% block body %}
+<div class="card p-4">
+  <h4>Crear Sensor</h4>
+
+  <form action="{{ url_for('crear_sensor') }}" method="POST">
+
+    <div class="mb-3">
+      <label>Nombre</label>
+      <input type="text" name="nombre" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+      <label>Tipo</label>
+      <select name="tipo" class="form-control" required>
+        <option value="TEMPERATURA">Temperatura</option>
+        <option value="HUMO">Humo</option>
+        <option value="LDR">LDR</option>
+        <option value="OTRO">Otro</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label>Ubicación</label>
+      <input type="text" name="ubicacion" class="form-control">
+    </div>
+
+    <div class="mb-3">
+      <label>Descripción</label>
+      <textarea name="descripcion" class="form-control"></textarea>
+    </div>
+
+    <button class="btn btn-success">Guardar Sensor</button>
+  </form>
+</div>
+{% endblock %}

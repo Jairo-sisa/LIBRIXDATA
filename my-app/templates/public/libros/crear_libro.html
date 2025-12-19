@@ -1,0 +1,42 @@
+
+<!-- crear_libro.html -->
+{% extends 'public/base_cpanel.html' %}
+{% block title %}Crear Libro{% endblock %}
+
+{% block body %}
+<div class="card p-4">
+
+  <h3>Registrar un Libro</h3>
+
+  <form action="{{ url_for('crear_libro') }}" method="POST">
+
+    <label>Título</label>
+    <input type="text" name="titulo" class="form-control" required>
+
+    <label>Autor</label>
+    <input type="text" name="autor" class="form-control" required>
+
+    <div>
+     <label>Temáticas</label>
+
+      <input type="checkbox" name="categoria[]" value="Literatura infantil"> Literatura infantil<br>
+      <input type="checkbox" name="categoria[]" value="Valores"> Valores<br>
+      <input type="checkbox" name="categoria[]" value="Educación"> Educación<br>
+      <input type="checkbox" name="categoria[]" value="Fantasía"> Fantasía<br>
+      <input type="checkbox" name="categoria[]" value="Psicología infantil"> Psicología infantil<br>
+
+    </div>
+
+    <label>Editorial</label>
+    <input type="text" name="editorial" class="form-control">
+
+
+    <label>Stock</label>
+    <input type="number" name="stock" class="form-control" required min="0">
+
+    <button class="btn btn-primary w-100 mt-3">Registrar libro</button>
+  </form>
+
+
+</div>
+{% endblock %}

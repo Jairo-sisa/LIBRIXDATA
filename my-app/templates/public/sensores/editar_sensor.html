@@ -1,0 +1,43 @@
+
+<!-- editar_sensor.html -->
+{% extends 'public/base_cpanel.html' %}
+{% block title %}Editar Sensor{% endblock %}
+
+{% block body %}
+<div class="card p-4">
+
+  <h3>Editar Sensor</h3>
+
+  <form method="POST">
+
+    <div class="mb-3">
+      <label class="form-label">Nombre</label>
+      <input type="text" class="form-control" name="nombre" value="{{ sensor.nombre }}" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Tipo</label>
+      <select class="form-select" name="tipo">
+        <option value="TEMPERATURA" {% if sensor.tipo == 'TEMPERATURA' %}selected{% endif %}>Temperatura</option>
+        <option value="HUMO" {% if sensor.tipo == 'HUMO' %}selected{% endif %}>Humo</option>
+        <option value="LDR" {% if sensor.tipo == 'LDR' %}selected{% endif %}>LDR</option>
+        <option value="OTRO" {% if sensor.tipo == 'OTRO' %}selected{% endif %}>Otro</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Ubicación</label>
+      <input type="text" class="form-control" name="ubicacion" value="{{ sensor.ubicacion }}">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Descripción</label>
+      <textarea class="form-control" name="descripcion">{{ sensor.descripcion }}</textarea>
+    </div>
+
+    <button class="btn btn-primary">Actualizar Sensor</button>
+
+  </form>
+
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+
+<!-- my-app/templates/public/prestamos/crear_prestamo.html -->
+{% extends 'public/base_cpanel.html' %}
+{% block body %}
+<div class="card p-4">
+  <h4>Nuevo Préstamo</h4>
+
+  <form action="{{ url_for('crear_prestamo') }}" method="POST">
+
+    {% if dataLogin.rol in [1, 2, 3] %}
+    <!-- Solo admin, cajero y secretario pueden seleccionar usuario -->
+    <div class="mb-3">
+      <label>Usuario</label>
+      <select name="id_usuario" class="form-control" required>
+        <option value="">Seleccionar usuario...</option>
+        {% for usuario in usuarios %}
+        <option value="{{ usuario.id_usuario }}">
+          {{ usuario.cedula }} - {{ usuario.nombres }} {{ usuario.apellidos }}
+          {% if usuario.nombre_rol %}
+            ({{ usuario.nombre_rol }})
+          {% endif %}
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+    {% endif %}
+
+    <div class="mb-3">
+      <label>Libro</label>
+      <select name="id_libro" class="form-control" required>
+        <option value="">Seleccionar libro...</option>
+        {% for libro in libros %}
+          {% if libro.stock > 0 %}
+          <option value="{{ libro.id_libro }}">
+            {{ libro.titulo }} - {{ libro.autor }} (Disponibles: {{ libro.stock }})
+          </option>
+          {% endif %}
+        {% endfor %}
+      </select>
+      <small class="text-muted">Solo se muestran libros con stock disponible</small>
+    </div>
+
+    <div class="mb-3">
+      <label>Fecha de devolución estimada</label>
+      <input type="date" name="fecha_devolucion" class="form-control" required>
+      <small class="text-muted">Seleccione la fecha máxima para devolver el libro</small>
+    </div>
+
+    <button class="btn btn-primary">Guardar Préstamo</button>
+  </form>
+</div>
+{% endblock %}

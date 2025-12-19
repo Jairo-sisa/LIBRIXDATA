@@ -1,0 +1,783 @@
+<!-- my-app/templates/public/login/login.html -->
+<!DOCTYPE html>
+<html lang="es" class="h-100">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso Seguro | LIBRIXDATA</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* PALETA PROFESIONAL - TONOS CÁLIDOS Y ELEGANTES */
+            --color-primary: #2C5282;    /* Azul Profesional */
+            --color-primary-light: #4299E1; /* Azul Claro */
+            --color-secondary: #4A5568;   /* Gris Azulado */
+            --color-accent: #ED8936;      /* Naranja Cálido */
+            --color-light: #F7FAFC;       /* Blanco Grisáceo */
+            --color-dark: #1A202C;        /* Casi Negro */
+            --color-success: #38A169;     /* Verde Éxito */
+            --color-warning: #D69E2E;     /* Amarillo Advertencia */
+            --color-danger: #E53E3E;      /* Rojo Error */
+            --color-background: #F0F4F8;  /* Fondo Principal */
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: var(--color-background);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: var(--color-dark);
+            line-height: 1.6;
+        }
+        
+        /* CONTENEDOR PRINCIPAL CON EFECTO GLASSMORPHISM */
+        .auth-container {
+            width: 100%;
+            max-width: 440px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.08),
+                0 0 0 1px rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        /* ENCABEZADO ELEGANTE */
+        .auth-header {
+            padding: 40px 40px 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .auth-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+            border-radius: 2px;
+        }
+        
+        .logo-container {
+            margin-bottom: 20px;
+        }
+        
+        .logo-img {
+            height: 60px;
+            width: auto;
+            filter: drop-shadow(0 4px 12px rgba(44, 82, 130, 0.15));
+            transition: transform 0.3s ease;
+        }
+        
+        .logo-img:hover {
+            transform: scale(1.05);
+        }
+        
+        .system-name {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--color-dark);
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+        
+        .system-subtitle {
+            font-size: 15px;
+            color: var(--color-secondary);
+            font-weight: 400;
+            opacity: 0.8;
+        }
+        
+        /* PESTAÑAS DE AUTENTICACIÓN */
+        .auth-tabs {
+            display: flex;
+            border-bottom: 1px solid #E2E8F0;
+            padding: 0 40px;
+            margin-bottom: 30px;
+        }
+        
+        .auth-tab {
+            flex: 1;
+            text-align: center;
+            padding: 16px 0;
+            font-weight: 500;
+            font-size: 15px;
+            color: var(--color-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: none;
+            background: none;
+        }
+        
+        .auth-tab:hover {
+            color: var(--color-primary);
+        }
+        
+        .auth-tab.active {
+            color: var(--color-primary);
+            font-weight: 600;
+        }
+        
+        .auth-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--color-primary);
+            border-radius: 3px 3px 0 0;
+        }
+        
+        /* CONTENIDO DE FORMULARIOS */
+        .auth-content {
+            padding: 0 40px 40px;
+        }
+        
+        .auth-form {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+        
+        .auth-form.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* GRUPOS DE FORMULARIO */
+        .form-group {
+            margin-bottom: 24px;
+        }
+        
+        .form-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--color-dark);
+            margin-bottom: 8px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 15px;
+            background: #FFFFFF;
+            border: 2px solid #E2E8F0;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            color: var(--color-dark);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--color-primary-light);
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.15);
+        }
+        
+        .form-control::placeholder {
+            color: #A0AEC0;
+        }
+        
+        /* INPUT CON OJO */
+        .password-wrapper {
+            position: relative;
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--color-secondary);
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+        
+        .password-toggle:hover {
+            color: var(--color-primary);
+            background: rgba(66, 153, 225, 0.1);
+        }
+        
+        /* BOTÓN PRINCIPAL */
+        .btn-auth {
+            width: 100%;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 8px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(66, 153, 225, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(66, 153, 225, 0.4);
+        }
+        
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+        
+        /* ENLACES Y TEXTO ADICIONAL */
+        .auth-links {
+            text-align: center;
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid #E2E8F0;
+        }
+        
+        .auth-link {
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: color 0.2s ease;
+        }
+        
+        .auth-link:hover {
+            color: var(--color-primary-light);
+            text-decoration: underline;
+        }
+        
+        /* ALERTAS */
+        .alert {
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            font-size: 14px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .alert-success {
+            background: rgba(56, 161, 105, 0.1);
+            border-left: 4px solid var(--color-success);
+            color: #22543D;
+        }
+        
+        .alert-danger {
+            background: rgba(229, 62, 62, 0.1);
+            border-left: 4px solid var(--color-danger);
+            color: #742A2A;
+        }
+        
+        .alert-info {
+            background: rgba(66, 153, 225, 0.1);
+            border-left: 4px solid var(--color-primary-light);
+            color: var(--color-primary);
+        }
+        
+        /* FOOTER */
+        .auth-footer {
+            text-align: center;
+            padding: 30px 40px;
+            background: #F8FAFC;
+            border-top: 1px solid #E2E8F0;
+        }
+        
+        .security-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            color: var(--color-secondary);
+            font-size: 13px;
+        }
+        
+        /* LOADER */
+        .loader {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 576px) {
+            .auth-container {
+                border-radius: 20px;
+            }
+            
+            .auth-header,
+            .auth-content,
+            .auth-tabs {
+                padding: 30px 24px;
+            }
+            
+            .auth-footer {
+                padding: 24px;
+            }
+            
+            .system-name {
+                font-size: 24px;
+            }
+            
+            .logo-img {
+                height: 50px;
+            }
+        }
+        
+        /* PULSO SUTIL EN BOTÓN */
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 4px 15px rgba(66, 153, 225, 0.3); }
+            50% { box-shadow: 0 4px 20px rgba(66, 153, 225, 0.5); }
+            100% { box-shadow: 0 4px 15px rgba(66, 153, 225, 0.3); }
+        }
+        
+        /* CHECKBOX ESTILIZADO */
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--color-secondary);
+            cursor: pointer;
+        }
+        
+        .custom-checkbox {
+            width: 18px;
+            height: 18px;
+            border: 2px solid #CBD5E0;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+        
+        .custom-checkbox.checked {
+            background: var(--color-primary);
+            border-color: var(--color-primary);
+        }
+        
+        .custom-checkbox.checked::after {
+            content: '✓';
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <!-- ENCABEZADO -->
+        <div class="auth-header">
+            <div class="logo-container">
+                <img src="{{ url_for('static', filename='assets/img/logo.png') }}" 
+                     class="logo-img" 
+                     alt="LIBRIXDATA">
+            </div>
+            <h1 class="system-name">LIBRIXDATA</h1>
+            <p class="system-subtitle">Sistema de Gestión Bibliotecaria Seguro</p>
+        </div>
+        
+        <!-- PESTAÑAS DE AUTENTICACIÓN -->
+        <div class="auth-tabs">
+            <button class="auth-tab active" data-tab="cedula">
+                <i class="bi bi-person-vcard"></i> Con Cédula
+            </button>
+            <button class="auth-tab" data-tab="correo">
+                <i class="bi bi-envelope"></i> Con Correo
+            </button>
+        </div>
+        
+        <!-- MENSAJES -->
+        <div class="auth-content">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">
+                            <i class="bi {% if category == 'success' %}bi-check-circle-fill{% else %}bi-exclamation-triangle-fill{% endif %}"></i>
+                            <div>{{ message }}</div>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            
+            <!-- FORMULARIO CÉDULA -->
+            <form id="formCedula" class="auth-form active" method="POST" action="{{ url_for('login_cedula') }}">
+                <div class="form-group">
+                    <label class="form-label" for="cedula">
+                        <i class="bi bi-person-vcard"></i> Número de Cédula
+                    </label>
+                    <input type="text" 
+                           id="cedula" 
+                           name="cedula" 
+                           class="form-control" 
+                           placeholder="0107407017"
+                           required
+                           pattern="\d{10}"
+                           title="10 dígitos numéricos"
+                           autofocus>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="passwordCedula">
+                        <i class="bi bi-shield-lock"></i> Contraseña
+                    </label>
+                    <div class="password-wrapper">
+                        <input type="password" 
+                               id="passwordCedula" 
+                               name="password" 
+                               class="form-control" 
+                               placeholder="••••••••"
+                               required
+                               minlength="6">
+                        <button type="button" class="password-toggle" data-target="passwordCedula">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="remember-me">
+                        <span class="custom-checkbox" data-target="rememberCedula"></span>
+                        <input type="checkbox" id="rememberCedula" name="remember" hidden>
+                        Recordar mis datos
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn-auth btn-primary pulse">
+                    <i class="bi bi-box-arrow-in-right"></i>
+                    <span>Acceder con Cédula</span>
+                </button>
+            </form>
+            
+            <!-- FORMULARIO CORREO -->
+            <form id="formCorreo" class="auth-form" method="POST" action="{{ url_for('login_correo') }}">
+                <div class="form-group">
+                    <label class="form-label" for="correo">
+                        <i class="bi bi-envelope"></i> Correo Electrónico
+                    </label>
+                    <input type="email" 
+                           id="correo" 
+                           name="correo" 
+                           class="form-control" 
+                           placeholder="usuario@ejemplo.com"
+                           required
+                           pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="passwordCorreo">
+                        <i class="bi bi-shield-lock"></i> Contraseña
+                    </label>
+                    <div class="password-wrapper">
+                        <input type="password" 
+                               id="passwordCorreo" 
+                               name="password" 
+                               class="form-control" 
+                               placeholder="••••••••"
+                               required
+                               minlength="6">
+                        <button type="button" class="password-toggle" data-target="passwordCorreo">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="remember-me">
+                        <span class="custom-checkbox" data-target="rememberCorreo"></span>
+                        <input type="checkbox" id="rememberCorreo" name="remember" hidden>
+                        Recordar mis datos
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn-auth btn-primary">
+                    <i class="bi bi-envelope-check"></i>
+                    <span>Acceder con Correo</span>
+                </button>
+            </form>
+            
+            <!-- ENLACES ADICIONALES -->
+            <div class="auth-links">
+                <a href="{{ url_for('olvide_contrasena') }}" class="auth-link">
+                    <i class="bi bi-question-circle"></i> ¿Olvidó sus credenciales?
+                </a>
+                <span class="mx-2">•</span>
+                <a href="#" class="auth-link" id="toggleHelp">
+                    <i class="bi bi-info-circle"></i> Ayuda de acceso
+                </a>
+            </div>
+        </div>
+        
+        <!-- FOOTER CON INFORMACIÓN DE SEGURIDAD -->
+        <div class="auth-footer">
+            <div class="security-info">
+                <i class="bi bi-shield-check"></i>
+                <span>Conexión segura • Protegido por AES-256</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- MODAL DE RECUPERACIÓN -->
+    <div class="modal fade" id="recoveryModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border-radius: 20px;">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title">Recuperar Acceso</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle-fill"></i>
+                        Contacte al administrador del sistema para recuperar su acceso.
+                    </div>
+                    <p class="text-secondary small">
+                        Por seguridad, la recuperación de credenciales debe ser solicitada directamente 
+                        al administrador del sistema con verificación de identidad.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- SCRIPT DE BOOTSTRAP -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- SCRIPT PERSONALIZADO -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // ========== TOGGLE PESTAÑAS ==========
+        const tabs = document.querySelectorAll('.auth-tab');
+        const forms = document.querySelectorAll('.auth-form');
+        
+        tabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                const tabId = this.getAttribute('data-tab');
+                
+                // Actualizar pestañas
+                tabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Actualizar formularios
+                forms.forEach(form => {
+                    form.classList.remove('active');
+                    if (form.id === `form${tabId.charAt(0).toUpperCase() + tabId.slice(1)}`) {
+                        form.classList.add('active');
+                        
+                        // Enfocar primer input
+                        const firstInput = form.querySelector('input:not([type="hidden"])');
+                        if (firstInput) {
+                            firstInput.focus();
+                        }
+                    }
+                });
+            });
+        });
+        
+        // ========== TOGGLE VISIBILIDAD CONTRASEÑA ==========
+        document.querySelectorAll('.password-toggle').forEach(toggle => {
+            toggle.addEventListener('click', function() {
+                const targetId = this.getAttribute('data-target');
+                const input = document.getElementById(targetId);
+                const icon = this.querySelector('i');
+                
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    icon.classList.remove('bi-eye');
+                    icon.classList.add('bi-eye-slash');
+                } else {
+                    input.type = 'password';
+                    icon.classList.remove('bi-eye-slash');
+                    icon.classList.add('bi-eye');
+                }
+            });
+        });
+        
+        // ========== CHECKBOX PERSONALIZADO ==========
+        document.querySelectorAll('.custom-checkbox').forEach(checkbox => {
+            checkbox.addEventListener('click', function() {
+                const targetId = this.getAttribute('data-target');
+                const realCheckbox = document.getElementById(targetId);
+                
+                this.classList.toggle('checked');
+                realCheckbox.checked = !realCheckbox.checked;
+            });
+        });
+        
+        // ========== VALIDACIÓN EN TIEMPO REAL ==========
+        const cedulaInput = document.getElementById('cedula');
+        if (cedulaInput) {
+            cedulaInput.addEventListener('input', function() {
+                this.value = this.value.replace(/\D/g, '').slice(0, 10);
+                this.classList.toggle('is-invalid', this.value.length > 0 && this.value.length !== 10);
+                this.classList.toggle('is-valid', this.value.length === 10);
+            });
+        }
+        
+        // ========== EFECTO EN BOTONES DE ENVÍO ==========
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', function(e) {
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const originalHTML = submitBtn.innerHTML;
+                
+                // Validación básica
+                let isValid = true;
+                const inputs = this.querySelectorAll('input[required]');
+                
+                inputs.forEach(input => {
+                    if (!input.value.trim()) {
+                        input.classList.add('is-invalid');
+                        isValid = false;
+                    }
+                });
+                
+                if (!isValid) {
+                    e.preventDefault();
+                    return;
+                }
+                
+                // Efecto de carga
+                submitBtn.innerHTML = '<span class="loader"></span> Verificando...';
+                submitBtn.disabled = true;
+                
+                // Restaurar después de 5 segundos si hay error
+                setTimeout(() => {
+                    if (submitBtn.disabled) {
+                        submitBtn.innerHTML = originalHTML;
+                        submitBtn.disabled = false;
+                    }
+                }, 5000);
+            });
+        });
+        
+        // ========== AYUDA DE ACCESO ==========
+        document.getElementById('toggleHelp').addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            const helpContent = `
+                <div class="alert alert-info">
+                    <h6><i class="bi bi-info-circle"></i> Métodos de Autenticación:</h6>
+                    <ul class="mb-0 mt-2">
+                        <li><strong>Cédula:</strong> Su número de cédula de 10 dígitos</li>
+                        <li><strong>Correo:</strong> Su dirección de correo institucional</li>
+                    </ul>
+                </div>
+                <div class="alert alert-warning">
+                    <h6><i class="bi bi-exclamation-triangle"></i> Seguridad:</h6>
+                    <ul class="mb-0 mt-2">
+                        <li>La sesión expira después de 30 minutos de inactividad</li>
+                        <li>Use contraseñas seguras con mayúsculas, números y símbolos</li>
+                        <li>No comparta sus credenciales</li>
+                    </ul>
+                </div>
+            `;
+            
+            // Crear modal dinámico
+            const modal = new bootstrap.Modal(document.createElement('div'));
+            modal._element.className = 'modal fade';
+            modal._element.innerHTML = `
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content" style="border-radius: 20px;">
+                        <div class="modal-header border-0 pb-0">
+                            <h5 class="modal-title"><i class="bi bi-question-circle"></i> Ayuda de Acceso</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            ${helpContent}
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal._element);
+            modal.show();
+            
+            // Limpiar después de cerrar
+            modal._element.addEventListener('hidden.bs.modal', function() {
+                document.body.removeChild(modal._element);
+            });
+        });
+        
+        // ========== ATRIBUTOS DINÁMICOS ==========
+        // Añadir atributos ARIA para accesibilidad
+        document.querySelectorAll('input').forEach(input => {
+            if (input.required) {
+                input.setAttribute('aria-required', 'true');
+            }
+        });
+        
+        // ========== EFECTO DE PULSO INTERMITENTE ==========
+        setInterval(() => {
+            const pulseBtn = document.querySelector('.pulse');
+            if (pulseBtn) {
+                pulseBtn.style.animation = 'none';
+                setTimeout(() => {
+                    if (pulseBtn) pulseBtn.style.animation = 'pulse 2s infinite';
+                }, 50);
+            }
+        }, 10000);
+    });
+    </script>
+</body>
+</html>

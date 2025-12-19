@@ -1,0 +1,62 @@
+
+<!--listalibros--> 
+{% extends 'public/base_cpanel.html' %}
+{% block title %}Libros{% endblock %}
+{% block body %}
+<div class="card">
+  <div class="card-body">
+    <h3>Lista de Libros</h3>
+    {% if dataLogin.rol == 1 %}
+      <a class="btn btn-success" href="{{ url_for('crear_libro') }}">Nuevo Libro</a>
+    {% endif %}
+    <table class="table table-bordered mt-3">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Título</th>
+          <th>Autor</th>
+          <th>Categoría</th>
+          <th>Editorial</th>
+          <th>Stock</th>
+          <th>Acción</th>
+
+        </tr>
+      </thead>
+      <tbody>
+        {% for libro in libros %}
+        <tr>
+          <td>{{ libro.id_libro }}</td>
+          <td>{{ libro.titulo }}</td>
+          <td>{{ libro.autor }}</td>
+          <td>
+            {% if libro.categoria %}
+              {{ libro.categoria | join(', ') }}
+            {% else %}
+            —
+           {% endif %}
+           </td>
+          <td>{{ libro.editorial }}</td>
+          <td>{{ libro.stock }}</td>
+          
+          <td>
+           {% if dataLogin.rol == 1 %}
+             <a href="{{ url_for('editar_libro', id=libro.id_libro) }}" class="btn btn-warning btn-sm">
+               Editar
+             </a>
+             <a href="{{ url_for('eliminar_libro', id=libro.id_libro) }}"
+               class="btn btn-danger btn-sm"
+               onclick="return confirm('¿Eliminar este libro?')">
+            Eliminar
+             </a>
+            {% else %}
+             —
+            {% endif %}
+          </td>
+
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,65 @@
+<!-- my-app/templates/public/logs/fisicos.html -->
+{% extends 'public/base_cpanel.html' %}
+
+{% block body %}
+<div class="card">
+  <div class="card-header bg-info text-white">
+    <h3>Logs Físicos de Accesos</h3>
+  </div>
+  <div class="card-body">
+    
+    {% if logs %}
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+          <tr>
+            <th>ID</th>
+            <th>Fecha y Hora</th>
+            <th>Usuario</th>
+            <th>Rol</th>
+            <th>RFID Usado</th>
+            <th>Evento</th>
+            <th>Detalle</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for log in logs %}
+          <tr>
+            <td>{{ log.id_log }}</td>
+            <td>{{ log.fecha_formateada if log.fecha_formateada else log.fecha }}</td>
+            <td>
+              {% if log.nombres %}
+                {{ log.nombres }} {{ log.apellidos }}
+                <br><small class="text-muted">Cédula: {{ log.cedula }}</small>
+              {% else %}
+                <span class="text-danger">Usuario no identificado</span>
+              {% endif %}
+            </td>
+            <td>{{ log.nombre_rol or 'N/A' }}</td>
+            <td>{{ log.rfid_usado or 'N/A' }}</td>
+            <td>
+              {% if log.evento == 'ENTRADA' %}
+                <span class="badge bg-success">ENTRADA</span>
+              {% elif log.evento == 'SALIDA' %}
+                <span class="badge bg-warning text-dark">SALIDA</span>
+              {% elif log.evento == 'DENEGADO' %}
+                <span class="badge bg-danger">DENEGADO</span>
+              {% else %}
+                {{ log.evento }}
+              {% endif %}
+            </td>
+            <td>{{ log.detalle or 'Sin detalle' }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="alert alert-info">
+      <i class="bi bi-info-circle"></i> No hay registros de logs físicos disponibles.
+    </div>
+    {% endif %}
+    
+  </div>
+</div>
+{% endblock %}

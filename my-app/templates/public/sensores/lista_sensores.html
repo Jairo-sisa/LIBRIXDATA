@@ -1,0 +1,65 @@
+
+<!-- lista_sensores.html -->
+{% extends 'public/base_cpanel.html' %}
+{% block title %}Sensores{% endblock %}
+
+{% block body %}
+<div class="card">
+  <div class="card-body">
+
+    <h3>Sensores Registrados</h3>
+
+    {% if dataLogin.rol == 1 %}
+      <a class="btn btn-success mb-3" href="{{ url_for('crear_sensor') }}">
+        Nuevo Sensor
+      </a>
+    {% endif %}
+
+    <table class="table table-bordered table-hover">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Tipo</th>
+          <th>Ubicación</th>
+          <th>Descripción</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for s in sensores %}
+        <tr>
+          <td>{{ s.id_sensor }}</td>
+          <td>{{ s.nombre }}</td>
+          <td>{{ s.tipo }}</td>
+          <td>{{ s.ubicacion }}</td>
+          <td>{{ s.descripcion }}</td>
+
+
+          <td>
+           {% if dataLogin.rol == 1 %}
+              <a href="{{ url_for('editar_sensor', id=s.id_sensor) }}"
+                class="btn btn-sm btn-warning">
+                Editar
+              </a>
+
+               <a href="{{ url_for('eliminar_sensor', id=s.id_sensor) }}"
+                 class="btn btn-sm btn-danger"
+                 onclick="return confirm('¿Eliminar sensor?');">
+                 Eliminar
+               </a>
+           {% endif %}
+          </td>
+
+
+
+        </tr>
+        {% endfor %}
+      </tbody>
+
+    </table>
+
+  </div>
+</div>
+{% endblock %}

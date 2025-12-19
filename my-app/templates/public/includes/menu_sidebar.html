@@ -1,0 +1,92 @@
+<!-- my-app/templates/public/includes/menu_sidebar.html - VERSIÓN CORREGIDA -->
+<aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+  <div class="app-brand demo">
+    <a href="{{ url_for('home') }}" class="app-brand-link">
+      <span class="app-brand-logo demo">
+        <img src="{{ url_for('static', filename='assets/img/logo.png') }}" 
+             alt="logo" 
+             style="max-height: 40px;">
+      </span>
+      <span class="app-brand-text demo menu-text fw-bold ms-2">
+        DataLibrix
+      </span>
+    </a>
+
+    <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto d-block d-xl-none">
+      <i class="bx bx-chevron-left bx-sm align-middle"></i>
+    </a>
+  </div>
+
+  <div class="menu-inner-shadow"></div>
+  <ul class="menu-inner py-5">
+
+    <!-- Libros -->
+    <li class="menu-item {% if request.path.startswith('/libros') %} active {% endif %}">
+      <a href="{{ url_for('lista_libros') }}" class="menu-link">
+        <i class="menu-icon bi bi-book"></i>
+        <div>Libros</div>
+      </a>
+    </li>
+
+    <!-- Préstamos -->
+    <li class="menu-item {% if request.path.startswith('/prestamos') or request.path.startswith('/mis-prestamos') %} active {% endif %}">
+      <!-- Admin, Cajero y Secretario ven TODOS los préstamos -->
+      {% if dataLogin.rol == 1 or dataLogin.rol == 2 or dataLogin.rol == 3 %}
+        <a href="{{ url_for('lista_prestamos') }}" class="menu-link">
+      {% else %}
+        <!-- Cliente y Servicio Técnico ven solo SUS préstamos -->
+        <a href="{{ url_for('mis_prestamos') }}" class="menu-link">
+      {% endif %}
+        <i class="menu-icon bi bi-journal-bookmark"></i>
+        <div>Préstamos</div>
+      </a>
+    </li>
+
+    <!-- Sensores (solo admin y servicio técnico) -->
+    {% if dataLogin.rol == 1 or dataLogin.rol == 5 %}
+    <li class="menu-item {% if request.path.startswith('/sensores') %} active {% endif %}">
+      <a href="{{ url_for('lista_sensores') }}" class="menu-link">
+        <i class="menu-icon bi bi-thermometer"></i>
+        <div>Sensores</div>
+      </a>
+    </li>
+    {% endif %}
+
+    <!-- Usuarios (solo admin) -->
+    {% if dataLogin.rol == 1 %}
+    <li class="menu-item {% if request.path.startswith('/lista-de-usuarios') or request.path.startswith('/usuarios') %} active {% endif %}">
+      <a href="{{ url_for('lista_usuarios') }}" class="menu-link">
+        <i class="menu-icon tf-icons bx bx-user"></i>
+        <div>Usuarios</div>
+      </a>
+    </li>
+    {% endif %}
+
+    <!-- Mi Perfil -->
+    <li class="menu-item {% if request.path.startswith('/mi-perfil') %} active {% endif %}">
+      <a href="{{ url_for('ver_perfil') }}" class="menu-link">
+        <i class="menu-icon bi bi-person-gear"></i>
+        <div>Mi Perfil</div>
+      </a>
+    </li>
+
+    <!-- Logs (solo admin) -->
+    {% if dataLogin.rol == 1 %}
+    <li class="menu-item">
+      <a href="{{ url_for('ver_logs_logicos') }}" class="menu-link {% if request.path.startswith('/logs') %} active {% endif %}">
+        <i class="menu-icon bx bx-history"></i>
+        <div>Registros de Acceso</div>
+      </a>
+    </li>
+    {% endif %}
+
+    <!-- Salir (SIEMPRE AL FINAL) -->
+    <li class="menu-item">
+      <a href="{{ url_for('cerrarSesion') }}" class="menu-link">
+        <i class="menu-icon tf-icons bx bi-box-arrow-right"></i>
+        <div>Salir</div>
+      </a>
+    </li>
+
+  </ul>
+</aside>

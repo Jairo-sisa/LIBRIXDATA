@@ -1,0 +1,73 @@
+
+<!-- lista_usuarios.html -->
+{% extends 'public/base_cpanel.html' %}
+
+{% block body %}
+
+<div class="card">
+    <div class="card-header bg-primary text-white">
+        <h4>Lista de Usuarios</h4>
+    </div>
+    
+
+    <div class="card-body">
+
+        <a href="{{ url_for('crear_usuario') }}" class="btn btn-success mb-3">Nuevo Usuario</a>
+        
+
+        <table class="table table-bordered table-striped">
+             <thead>
+                 <tr>
+                    <th>ID</th>
+                    <th>Cédula</th>
+                    <th>Nombres</th>
+                    <th>Apellidos</th>
+                    <th>Correo</th>
+                    <th>Estado Civil</th>
+                    <th>Género</th>
+                    <th>Rol</th>
+                    <th>Acciones</th>
+
+                 </tr>
+            </thead>
+             
+            <tbody>
+            {% for u in usuarios %}
+                 <tr>
+                    <td>{{ u.id_usuario }}</td>
+                    <td>{{ u.cedula }}</td>
+                    <td>{{ u.nombres }}</td>
+                    <td>{{ u.apellidos }}</td>
+                    <td>{{ u.correo }}</td>
+                    <td>{{ u.estado_civil }}</td>
+                    <td>{{ u.genero }}</td>
+                    <td>{{ u.nombre_rol }}</td>
+                    <td>
+                        {% if dataLogin.rol == 1 %}
+                         <a href="{{ url_for('editar_usuario', id=u.id_usuario) }}"
+                           class="btn btn-warning btn-sm">
+                          Editar
+                         </a>
+
+                        <a href="{{ url_for('eliminar_usuario', id=u.id_usuario) }}"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('¿Eliminar este usuario?')">
+                          Eliminar
+                         </a>
+                        {% else %}
+                          —
+                        {% endif %}
+                    </td>
+
+
+                
+                </tr>
+           {% endfor %}
+           </tbody>
+         </table>
+
+
+    </div>
+</div>
+
+{% endblock %}

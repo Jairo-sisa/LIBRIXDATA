@@ -1,0 +1,173 @@
+<!-- my-app/templates/public/perfil/perfil.html -->
+{% extends 'public/base_cpanel.html' %}
+{% block title %}Mi Perfil{% endblock %}
+
+{% block body %}
+<div class="card">
+  <div class="card-header" style="background: linear-gradient(135deg, #1A3B6E 0%, #2B76B9 100%); color: white;">
+    <h3 class="mb-0">
+      <i class="bi bi-person-circle"></i> Mi Perfil
+    </h3>
+  </div>
+  
+  <div class="card-body">
+    
+    <!-- Información del Usuario -->
+    <div class="row mb-4">
+      <div class="col-md-8">
+        <div class="card mb-4">
+          <div class="card-header bg-light">
+            <h5 class="mb-0"><i class="bi bi-info-circle"></i> Información Personal</h5>
+          </div>
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-6">
+                <p><strong><i class="bi bi-card-text"></i> Cédula:</strong> {{ info_perfil.cedula }}</p>
+                <p><strong><i class="bi bi-person"></i> Nombres:</strong> {{ info_perfil.nombre_usuario }}</p>
+                <p><strong><i class="bi bi-person"></i> Apellidos:</strong> {{ info_perfil.apellido_usuario }}</p>
+              </div>
+              <div class="col-md-6">
+                <p><strong><i class="bi bi-envelope"></i> Correo:</strong> 
+                  {% if session.correo %}
+                    {{ session.correo }}
+                  {% else %}
+                    <span class="text-muted">No registrado</span>
+                  {% endif %}
+                </p>
+                <p>
+                  <strong><i class="bi bi-shield-check"></i> Rol:</strong> 
+                  <span class="badge" style="background-color: {% if nombre_rol == 'Administrador' %}#e74c3c{% elif nombre_rol == 'Cajero' %}#3498db{% elif nombre_rol == 'Secretario' %}#2ecc71{% elif nombre_rol == 'Cliente' %}#9b59b6{% elif nombre_rol == 'Servicio Técnico (TI)' %}#f39c12{% else %}#95a5a6{% endif %}; color: white;">
+                    {{ nombre_rol }}
+                  </span>
+                </p>
+                <p><strong><i class="bi bi-building"></i> Área:</strong> {{ nombre_area }}</p>
+              </div>
+            </div>
+            
+            {% if info_perfil.genero or info_perfil.Estado_civil %}
+            <hr>
+            <div class="row">
+              <div class="col-md-6">
+                {% if info_perfil.genero %}
+                <p><strong><i class="bi bi-gender-ambiguous"></i> Género:</strong> {{ info_perfil.genero }}</p>
+                {% endif %}
+              </div>
+              <div class="col-md-6">
+                {% if info_perfil.Estado_civil %}
+                <p><strong><i class="bi bi-heart"></i> Estado Civil:</strong> {{ info_perfil.Estado_civil }}</p>
+                {% endif %}
+              </div>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-4 text-center">
+        <div class="card">
+          <div class="card-body">
+            <div class="avatar-container">
+              <img src="{{ url_for('static', filename='assets/img/avatar.png') }}" 
+                   class="img-thumbnail rounded-circle" 
+                   style="width: 150px; height: 150px; object-fit: cover; border: 3px solid #5DADE2;"
+                   alt="Avatar">
+              <div class="mt-3">
+                <p class="text-muted">Mi Foto de Perfil</p>
+                <button class="btn btn-outline-primary btn-sm">
+                  <i class="bi bi-camera"></i> Cambiar foto
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Estadísticas -->
+    <div class="row">
+      <div class="col-md-12">
+        <div class="card">
+          <div class="card-header bg-light">
+            <h5 class="mb-0"><i class="bi bi-graph-up"></i> Mis Estadísticas</h5>
+          </div>
+          <div class="card-body">
+            <div class="row">
+              
+              {% if dataLogin.rol in [1, 2, 3, 4] %}
+              <div class="col-md-3 mb-3">
+                <div class="card text-center border-primary">
+                  <div class="card-body">
+                    <h3 class="card-title text-primary">{{ datos_extra.total_libros if datos_extra.total_libros else 0 }}</h3>
+                    <p class="card-text">
+                      <i class="bi bi-book text-primary" style="font-size: 24px;"></i><br>
+                      Libros Disponibles
+                    </p>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="col-md-3 mb-3">
+                <div class="card text-center border-warning">
+                  <div class="card-body">
+                    <h3 class="card-title text-warning">{{ datos_extra.prestamos_activos if datos_extra.prestamos_activos else 0 }}</h3>
+                    <p class="card-text">
+                      <i class="bi bi-journal-check text-warning" style="font-size: 24px;"></i><br>
+                      Préstamos Activos
+                    </p>
+                  </div>
+                </div>
+              </div>
+              {% endif %}
+              
+              {% if dataLogin.rol in [1, 5] %}
+              <div class="col-md-3 mb-3">
+                <div class="card text-center border-success">
+                  <div class="card-body">
+                    <h3 class="card-title text-success">{{ datos_extra.total_sensores if datos_extra.total_sensores else 0 }}</h3>
+                    <p class="card-text">
+                      <i class="bi bi-thermometer-half text-success" style="font-size: 24px;"></i><br>
+                      Sensores Activos
+                    </p>
+                  </div>
+                </div>
+              </div>
+              {% endif %}
+              
+              {% if dataLogin.rol == 1 %}
+              <div class="col-md-3 mb-3">
+                <div class="card text-center border-danger">
+                  <div class="card-body">
+                    <h3 class="card-title text-danger">{{ datos_extra.total_usuarios if datos_extra.total_usuarios else 0 }}</h3>
+                    <p class="card-text">
+                      <i class="bi bi-people text-danger" style="font-size: 24px;"></i><br>
+                      Usuarios Registrados
+                    </p>
+                  </div>
+                </div>
+              </div>
+              {% endif %}
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Acciones -->
+    <div class="row mt-4">
+      <div class="col-md-12 text-center">
+        <a href="{{ url_for('editar_perfil') }}" class="btn btn-primary me-2">
+          <i class="bi bi-pencil-square"></i> Editar Mi Perfil
+        </a>
+        <a href="{{ url_for('home') }}" class="btn btn-outline-secondary">
+          <i class="bi bi-house"></i> Volver al Inicio
+        </a>
+      </div>
+    </div>
+    
+  </div>
+</div>
+{% endblock %}
+<!-- ============================
+FIN DEL ARCHIVO
+============================ -->

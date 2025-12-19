@@ -1,0 +1,45 @@
+
+<!-- auth_login.html -->
+{% extends 'public/base_login.html' %}
+{% block customCSS %}
+<link rel="stylesheet" href="{{ url_for('static', filename='assets/css/my_style.css') }}">
+{% endblock %}
+
+{% block body %}
+
+<div class="login-bg">
+  <div class="login-container">
+    <div class="login-box">
+      <div class="login-logo">
+        <img src="{{ url_for('static', filename='assets/img/logo.png') }}" class="logo-img" alt="Logo">
+        <h3 class="titulo-login">Biblioteca | DataCenter</h3>
+      </div>
+
+      <form id="formAuthentication" action="{{ url_for('loginCliente') }}" method="POST">
+
+        <div class="mb-3">
+          <label class="form-label">Ingrese su Número de Cédula</label>
+          <input type="text" class="form-control" name="cedula"
+                 placeholder="Escribe tu cédula" required>
+        </div>
+
+        <div class="mb-3 form-password-toggle">
+          <label class="form-label">Ingrese su Clave</label>
+          <div class="input-group input-group-merge">
+            <input type="password" class="form-control" name="pass_user"
+                   id="pass_user" placeholder="*************" required>
+            <span class="input-group-text cursor-pointer">
+              <i class="bx bx-hide"></i>
+            </span>
+          </div>
+        </div>
+
+        <button class="btn btn-primary w-100 mt-2" type="submit">
+          Entrar ahora <i class="bi bi-arrow-right-circle"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,66 @@
+
+<!-- lista_prestamos.html -->
+{% extends 'public/base_cpanel.html' %}
+{% block title %}Lista de Préstamos{% endblock %}
+
+{% block body %}
+<div class="card">
+  <div class="card-body">
+    <h3>Lista de Préstamos</h3>
+
+    <a class="btn btn-success mb-3" href="{{ url_for('crear_prestamo') }}">
+      Nuevo Préstamo
+    </a>
+
+    <table class="table table-hover table-striped">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Usuario</th>
+          <th>Libro</th>
+          <th>Fecha Préstamo</th>
+          <th>Fecha Devolución</th>
+          <th>Estado</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in prestamos %}
+        <tr>
+          <td>{{ p.id_prestamo }}</td>
+          <td>{{ p.cedula }} - {{ p.nombres }} {{ p.apellidos }}</td>
+          <td>{{ p.titulo }}</td>
+          <td>{{ p.fecha_prestamo }}</td>
+          <td>{{ p.fecha_devolucion if p.fecha_devolucion else '---' }}</td>
+          <td>
+            {% if p.estado == 'PRESTADO' %}
+              <span class="badge bg-warning text-dark">PRESTADO</span>
+            {% else %}
+              <span class="badge bg-success">DEVUELTO</span>
+            {% endif %}
+          </td>
+
+          <td>
+            {% if dataLogin.rol in [1, 2] %}
+              {% if p.estado == 'PRESTADO' %}
+                <a href="{{ url_for('devolver_prestamo', id=p.id_prestamo) }}"
+                   class="btn btn-sm btn-primary"
+                   onclick="return confirm('¿Marcar como devuelto?');">
+                   Devolver
+                </a>
+              {% else %}
+                <span class="text-muted">Sin acciones</span>
+              {% endif %}
+            {% else %}
+              <span class="text-muted">No disponible</span>
+            {% endif %}
+          </td>
+
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+  </div>
+</div>
+{% endblock %}
